@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Renkora",
+  "version": "1.7.23",
+  "description": "Customize YouTube: custom themes with live preview, subtitles auto-translate, quality lock, Shorts, UI language and region.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "js": ["page.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
